@@ -1,18 +1,36 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef } from "react";
 
-export const Revealonscroll = ({childern})=>{
-    const ref = useRef(null);
-    useEffect(()=>{
+export const RevealOnScroll = ({ children, delay = 0, className = "" }) => {
+  const elementRef = useRef(null);
 
-        const observer = new IntersectionObserver(
-            ([entry])=>{
-                if(entry.isIntersecting){
-                    ref.current.classList.add("visible");
-                }
-            },
-            {threshold: 0.2, rootMargin: "0px 0px -50px 0px"}
-        )
-        if(ref.current) observer.observe.disconnect();
-    })
-    return<div ref={ref} className="reveal">{childern}</div>
-} 
+  useEffect(() => {
+    const element = elementRef.current;
+    if (!element) return undefined;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      element.classList.add("visible");
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        element.classList.toggle("visible", entry.isIntersecting);
+      },
+      { threshold: 0.08, rootMargin: "-8% 0px -10% 0px" }
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={elementRef}
+      className={`reveal ${className}`}
+      style={{ "--reveal-delay": `${delay}ms` }}
+    >
+      {children}
+    </div>
+  );
+};

@@ -1,118 +1,78 @@
+import { RevealOnScroll } from "../Revealonscroll";
 
-export const About = () => {
+const experience = [
+  {
+    role: "IT Systems Engineer",
+    company: "Mountain Tech",
+    length: "Current",
+    details: "Working across IT systems engineering, infrastructure, and DevOps.",
+    mode: "Current role",
+  },
+  {
+    role: "MERN Stack Developer",
+    company: "Nexlio AI",
+    length: "1 year",
+    details: "Worked with the MERN stack on web application development.",
+    mode: "Professional experience",
+  },
+  {
+    role: "Software Development Experience",
+    company: "Ashafaq Al Xardar Software House",
+    length: "6 months",
+    details: "Worked remotely with a software house based in Karachi, Pakistan.",
+    mode: "Remote | Karachi, Pakistan",
+  },
+];
 
-    const frontendSkills = [
-        "HTML",
-        "CSS",
-        "TAILWIND CSS",
-        "BOOTSTRAP",
-        "JAVASCRIPT",
-        "REACT",
-    ];
+export const About = () => (
+  <section id="about" className="scroll-mt-24 px-5 pb-20 pt-32 sm:px-8 sm:pb-28 sm:pt-36">
+    <div className="mx-auto max-w-5xl">
+      <RevealOnScroll>
+        <header className="max-w-3xl">
+          <p className="eyebrow">A little about me</p>
+          <h2 className="section-heading mt-3 text-4xl sm:text-5xl">Building useful, considered web experiences.</h2>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+            I&apos;m Mubashir Khan, a developer with professional MERN stack experience and a current role in IT systems engineering. My work spans web applications, infrastructure, and DevOps.
+          </p>
+        </header>
+      </RevealOnScroll>
 
-    const backendSkills = [
-        "PHP",
-        "DATABASE",
-        "XAMPP",
-    ];
+      <section className="mt-14 max-w-4xl" aria-labelledby="experience-heading">
+        <RevealOnScroll>
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <h2 id="experience-heading" className="text-xl font-semibold tracking-tight text-white sm:text-2xl">Experience</h2>
+            <span className="text-xs font-medium uppercase tracking-[0.14em] text-slate-500">Selected roles</span>
+          </div>
+        </RevealOnScroll>
 
-    return (
-        <section
-            id="about"
-            className="w-full pt-28 pb-8 scroll-mt-20"
-        >
-            <div className="max-w-2xl mx-auto px-4">
-
-                {/* About Heading */}
-                <h2 className="text-2xl font-bold mb-5 bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent text-center">
-                    About
-                </h2>
-
-                {/* About Card */}
-                <div className="glass rounded-xl p-4 md:p-5 border border-white/10 hover:-translate-y-1 transition-all">
-
-                    <p className="text-gray-300 text-sm leading-relaxed mb-4">
-                        I am a passionate and eager-to-learn Web Developer
-                        with experience in building clean, responsive, and
-                        user-friendly websites. I have experience with React,
-                        JavaScript, Tailwind CSS, and PHP. I enjoy creating
-                        intuitive web experiences while continuously
-                        improving my skills and exploring new technologies.
-                    </p>
-
-                    {/* Skills Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
-                        {/* Frontend Skills */}
-                        <div className="p-2">
-                            <h3 className="text-lg font-bold mb-3">
-                                Frontend
-                            </h3>
-
-                            <div className="flex flex-wrap gap-2">
-                                {frontendSkills.map((skill) => (
-                                    <span
-                                        key={skill}
-                                        className="bg-blue-500/10 text-blue-500 py-1 px-2.5 rounded-full text-xs hover:bg-blue-500/20 transition"
-                                    >
-                                        {skill}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* Backend Skills */}
-                        <div className="p-2">
-                            <h3 className="text-lg font-bold mb-3">
-                                Backend
-                            </h3>
-
-                            <div className="flex flex-wrap gap-2">
-                                {backendSkills.map((skill) => (
-                                    <span
-                                        key={skill}
-                                        className="bg-blue-500/10 text-blue-500 py-1 px-2.5 rounded-full text-xs hover:bg-blue-500/20 transition"
-                                    >
-                                        {skill}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-
-                    </div>
+        <div className="relative space-y-4 before:absolute before:bottom-7 before:left-[17px] before:top-7 before:w-px before:bg-gradient-to-b before:from-teal-200/50 before:to-white/5">
+          {experience.map((item, index) => (
+            <RevealOnScroll key={item.company} delay={index * 90} className="reveal-card">
+              <article className="experience-card relative rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 pl-12 sm:p-6 sm:pl-14">
+                <span className="absolute left-[11px] top-7 h-3.5 w-3.5 rounded-full border-2 border-[#07111c] bg-teal-200 shadow-[0_0_0_1px_rgba(153,246,228,0.5)]" />
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <h3 className="text-lg font-semibold text-white">{item.role}</h3>
+                    <p className="mt-1 text-sm font-medium text-teal-200">{item.company}</p>
+                  </div>
+                  <span className="w-fit rounded-full border border-white/10 px-3 py-1 text-xs text-slate-300">{item.length}</span>
                 </div>
+                <p className="mt-4 text-sm leading-6 text-slate-400">{item.details}</p>
+                <p className="mt-3 text-xs text-slate-500">{item.mode}</p>
+              </article>
+            </RevealOnScroll>
+          ))}
+        </div>
 
-                {/* Education Card */}
-                <div className="mt-5 p-4 rounded-xl border border-white/10 hover:-translate-y-1 transition-all">
-
-                    <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent text-center">
-                        Education
-                    </h2>
-
-                    <ul className="list-disc list-inside text-gray-300 text-sm space-y-2">
-
-                        <li>
-                            <strong>
-                                Bachelor of Science in Computer Science
-                            </strong>
-
-                            <p className="ml-5 text-gray-400">
-                                Abdul Wali Khan University Mardan (AWKUM)
-                                — Graduated in 2025.
-                            </p>
-                        </li>
-
-                        <li>
-                            <strong>Relevant Coursework:</strong>
-                            {" "}
-                            C++, OOP, DSA, Database Systems,
-                            Web Development.
-                        </li>
-
-                    </ul>
-                </div>
-
-            </div>
-        </section>
-    );
-};
+        <RevealOnScroll delay={experience.length * 90} className="reveal-card">
+          <section className="mt-8 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-6" aria-labelledby="education-heading">
+            <p className="eyebrow">Education</p>
+            <h2 id="education-heading" className="mt-3 text-lg font-semibold text-white">B.S. in Computer Science</h2>
+            <p className="mt-1 text-sm text-slate-300">Abdul Wali Khan University Mardan</p>
+            <p className="mt-2 text-sm text-slate-500">Graduated 2025</p>
+          </section>
+        </RevealOnScroll>
+      </section>
+    </div>
+  </section>
+);
